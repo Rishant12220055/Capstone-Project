@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# production builds
+dist/
+out/
+
+# development
+.DS_Store
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# database
+*.db
+*.db-shm
+*.db-wal
+
+# environment
+.env
+.env.local
+
+# OS
+Thumbs.db

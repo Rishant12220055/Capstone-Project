@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Screening - AI-Powered Recruitment</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      #loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        flex-direction: column;
+        background: #f8fafc;
+      }
+      .spinner {
+        border: 4px solid #e2e8f0;
+        border-top-color: #2563eb;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading">
+      <div class="spinner"></div>
+      <p style="margin-top: 1rem; color: #64748b;">Loading Quick Screening...</p>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/renderer/main.tsx"></script>
+    <script>
+      // Error handling
+      window.addEventListener('error', (e) => {
+        console.error('Global error:', e.error);
+        document.body.innerHTML = `
+          <div style="padding: 2rem; font-family: sans-serif;">
+            <h1 style="color: #ef4444;">Error Loading Application</h1>
+            <p>${e.message}</p>
+            <pre style="background: #f1f5f9; padding: 1rem; border-radius: 8px; overflow: auto;">${e.error?.stack || 'No stack trace'}</pre>
+            <button onclick="location.reload()" style="margin-top: 1rem; padding: 0.5rem 1rem; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer;">
+              Reload
+            </button>
+          </div>
+        `;
+      });
+    </script>
+  </body>
+</html>
